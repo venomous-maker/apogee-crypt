@@ -2,9 +2,9 @@
 // Crypt with the app key, and app.previous_keys (comma-separated) to read what
 // older keys sealed; a MessageSigner bound in the container.
 import "std"
-import "apogee-container"
-import "apogee-config"
-import "apogee-package"
+import { Container } from "apogee-container"
+import { Config, Env } from "apogee-config"
+import { ApogeePackage, PackageContext } from "apogee-package"
 import "crypt.grav"
 
 namespace apogee {
