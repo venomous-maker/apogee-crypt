@@ -1,0 +1,20 @@
+// grav bench bench/crypt.grav — sealing, opening and signing.
+import "std"
+import "../src/all.grav"
+use apogee.*
+
+class B {
+    static e: Encrypter = new Encrypter("base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=")
+    static s: MessageSigner = new MessageSigner("base64:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=")
+    static big: string = Str.repeat("0123456789abcdef", 4096)
+    static sealed: string = B.e.encryptString("user:42|remember")
+    static sealedBig: string = B.e.encryptString(B.big)
+    static signed: string = B.s.sign("user:42", "reset", 86400)
+    static n: long = 0
+}
+bench "encrypt: 16 bytes" { B.n += B.e.encryptString("user:42|remember").length }
+bench "encrypt: 64 KB" { B.n += B.e.encryptString(B.big).length }
+bench "decrypt: 16 bytes" { B.n += B.e.decryptString(B.sealed).length }
+bench "decrypt: 64 KB" { B.n += B.e.decryptString(B.sealedBig).length }
+bench "sign" { B.n += B.s.sign("user:42", "reset", 3600).length }
+bench "unsign" { B.n += B.s.unsign(B.signed, "reset").length }
