@@ -218,9 +218,7 @@ namespace apogee {
 
         // URL-safe Base64 without padding.
         static fn b64url(b: Bytes) -> string {
-            let s = Str.replace(Str.replace(Base64.encodeBytes(b), "+", "-"), "/", "_");
-            while (Str.endsWith(s, "=")) { s = s[..s.length - 1]; }
-            return s;
+            return Base64.encodeBytesUrl(b);
         }
     }
 
